@@ -22,6 +22,17 @@ from app.services.blacklist import BlacklistService
 from app.services.stats import StatsService
 from app.services.audit import AuditService
 from app.services.runtime import RuntimeService
+from app.services.contract_pricing_modules import (
+    PricingRuleModuleService,
+    PartClaimModuleService,
+    SettlementModuleService,
+    ContractOutboundModuleService,
+)
+
+_pricing_rule_service = PricingRuleModuleService()
+_part_claim_service = PartClaimModuleService()
+_settlement_service = SettlementModuleService()
+_contract_outbound_service = ContractOutboundModuleService()
 
 SERVICES: dict[str, BaseModuleService] = {
     "elevator": ElevatorService(),
@@ -44,6 +55,18 @@ SERVICES: dict[str, BaseModuleService] = {
     "stats": StatsService(),
     "audit": AuditService(),
     "runtime": RuntimeService(),
+    # 合同核价结算台账的通用资源适配（同一引擎，支持 /api/{module} 与中文动作）
+    "pricing_rule": _pricing_rule_service,
+    "pricing-rule": _pricing_rule_service,
+    "pricing_rules": _pricing_rule_service,
+    "part_claim": _part_claim_service,
+    "claim": _part_claim_service,
+    "claims": _part_claim_service,
+    "settlement": _settlement_service,
+    "settlements": _settlement_service,
+    "contract_outbound": _contract_outbound_service,
+    "outbound": _contract_outbound_service,
+    "outbounds": _contract_outbound_service,
 }
 
 
